@@ -116,8 +116,8 @@ let make = (~order: order, ~refetch) => {
       alertType=Warning
       heading="This payment needs manual attention"
       description={isConflicted
-        ? "Hyperswitch received a response from the connector that conflicts with this payment's expected details. Review it and update the payment status."
-        : "Hyperswitch received an anomalous response from the connector for this payment. Review it and update the status to Succeeded or Failed."}
+        ? "We received a response from the connector that conflicts with this payment's expected details. Review it and update the payment status."
+        : "We received an anomalous response from the connector for this payment. Review it and update the status to Succeeded or Failed."}
       actions=?bannerActions
     />
     <Modal

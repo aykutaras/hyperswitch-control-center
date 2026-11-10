@@ -21,7 +21,7 @@ module Header = {
     let cardHeaderText = switch authType {
     | LoginWithPassword | LoginWithEmail => "Hey there, Welcome back!"
     | MagicLinkFallback => "Verify your email"
-    | SignUP => "Welcome to Hyperswitch"
+    | SignUP => "Create your account"
     | MagicLinkEmailSent
     | MagicLinkFallbackEmailSent
     | ForgetPasswordEmailSent
@@ -92,32 +92,18 @@ module Header = {
       </AddDataAttributes>
       {switch authType {
       | LoginWithPassword | LoginWithEmail =>
-        signupDisabled
-          ? <div className="flex text-sm items-center gap-2">
-              <div className="text-grey-650"> {"New to Hyperswitch?"->React.string} </div>
-              <ToolTipBinding
-                side=Right
-                size=Sm
-                maxWidth="240px"
-                content={"Sign ups are currently disabled. Please reach out to support.global@juspay.io for access."->React.string}>
-                <div
-                  className={`${Typography.body.md.semibold} ${textColor.primaryNormal} opacity-50 cursor-not-allowed`}>
-                  {"Sign up"->React.string}
-                </div>
-              </ToolTipBinding>
-            </div>
-          : <RenderIf condition={signUpAllowed}>
-              {getHeaderLink(
-                ~prefix="New to Hyperswitch?",
-                ~authType=SignUP,
-                ~path="/register",
-                ~suffix="Sign up",
-              )}
-            </RenderIf>
+        <RenderIf condition={!signupDisabled && signUpAllowed}>
+          {getHeaderLink(
+            ~prefix="New here?",
+            ~authType=SignUP,
+            ~path="/register",
+            ~suffix="Sign up",
+          )}
+        </RenderIf>
 
       | SignUP =>
         getHeaderLink(
-          ~prefix="Already using Hyperswitch?",
+          ~prefix="Already have an account?",
           ~authType=isMagicLinkEnabled ? LoginWithEmail : LoginWithPassword,
           ~path=`/login?auth_id=${authId}`,
           ~suffix="Sign in",
