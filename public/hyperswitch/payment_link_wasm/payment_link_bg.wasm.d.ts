@@ -2,8 +2,8 @@
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
 export const generate_payment_link_preview: (a: number, b: number, c: number) => void;
-export const validate_payment_link_config: (a: number, b: number, c: number) => void;
 export const slugify: (a: number, b: number, c: number) => void;
+export const validate_payment_link_config: (a: number, b: number, c: number) => void;
 export const ffi_superposition_types_rust_future_cancel_f32: (a: bigint) => void;
 export const ffi_superposition_types_rust_future_complete_f32: (a: bigint, b: number) => number;
 export const ffi_superposition_types_rust_future_complete_f64: (a: bigint, b: number) => number;
@@ -62,8 +62,8 @@ export const ffi_superposition_types_rust_future_free_i64: (a: bigint) => void;
 export const ffi_superposition_types_rust_future_poll_u64: (a: bigint, b: number, c: bigint) => void;
 export const ffi_superposition_types_rust_future_free_u64: (a: bigint) => void;
 export const ring_core_0_17_14__bn_mul_mont: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
-export const __wbindgen_export_0: (a: number) => void;
+export const __wbindgen_export: (a: number) => void;
 export const __wbindgen_add_to_stack_pointer: (a: number) => number;
-export const __wbindgen_export_1: (a: number, b: number) => number;
-export const __wbindgen_export_2: (a: number, b: number, c: number, d: number) => number;
-export const __wbindgen_export_3: (a: number, b: number, c: number) => void;
+export const __wbindgen_export2: (a: number, b: number) => number;
+export const __wbindgen_export3: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_export4: (a: number, b: number, c: number) => void;
