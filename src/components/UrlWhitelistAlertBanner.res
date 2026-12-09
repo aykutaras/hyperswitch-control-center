@@ -29,30 +29,16 @@ module Base = {
   }
 }
 
+// Both banners stay empty. They describe the hosted service's allowlist for
+// webhook and connector URLs and send merchants to Juspay's support address,
+// while this dashboard's router reaches any public host. Kept as components so
+// the screens that place them need no change.
 module Webhook = {
   @react.component
-  let make = () => {
-    <Base
-      heading="Whitelist your webhook URL"
-      wrapperClass="max-w-xl mb-4"
-      description="Webhooks are only delivered to whitelisted URLs."
-    />
-  }
+  let make = () => React.null
 }
 
 module Connector = {
   @react.component
-  let make = (~connector: ConnectorTypes.connectorTypes) => {
-    open ConnectorUtils
-    let displayName = connector->getDisplayNameFromConnectorType
-
-    <RenderIf
-      condition={urlWhitelistingRequiredConnectorList->Array.some(item => item == connector)}>
-      <Base
-        heading="Endpoint whitelisting required"
-        wrapperClass="mb-4"
-        description={`Requests to ${displayName} are only sent to whitelisted endpoints.`}
-      />
-    </RenderIf>
-  }
+  let make = (~connector as _: ConnectorTypes.connectorTypes) => React.null
 }
